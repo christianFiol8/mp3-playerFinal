@@ -1,6 +1,7 @@
 "use client"
 
-import { useState } from "react"
+import { useRef } from "react"
+import { Plus } from "lucide-react"
 import AudioPlayerListItem from "./AudioPlayerListItem"
 import AudioPlayerControls from "./AudioPlayerControls"
 import styles from "./styles/AudioPlayerList.module.css"
@@ -8,22 +9,49 @@ import type { Song } from "../audio-player/types/Audio.type"
 
 interface AudioPlayerListProps {
   songs: Song[]
-  currentSongId?: string
+  currentSong: Song
   onSongSelect: (song: Song) => void
   onSongDelete: (songId: string) => void
+  onNext: () => void
+  onPrev: () => void
+  onUpload: (e: React.ChangeEvent<HTMLInputElement>) => void
 }
 
-export default function AudioPlayerList({ songs, currentSongId, onSongSelect, onSongDelete }: AudioPlayerListProps) {
-  const [isPlaying, setIsPlaying] = useState(false)
-  const [currentTime, setCurrentTime] = useState(0)
-  const [duration, setDuration] = useState(0)
-  const currentSong = songs.find((s) => s.id === currentSongId)
+export default function AudioPlayerList({ 
+  songs, 
+  currentSong, 
+  onSongSelect, 
+  onSongDelete, 
+  onNext, 
+  onPrev,
+  onUpload 
+}: AudioPlayerListProps) {
+  
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   return (
     <div className={styles.container}>
       <header className={styles.header}>
         <h1 className={styles.title}>MP3 Player</h1>
-        <button className={styles.settingsBtn}>⚙️</button>
+        
+        {/* Botón (+) para subir canciones */}
+        <button 
+          className={styles.settingsBtn} 
+          onClick={() => fileInputRef.current?.click()}
+          title="Agregar canciones"
+        >
+          <Plus size={24} />
+        </button>
+
+        {/* Input invisible */}
+        <input 
+          type="file" 
+          ref={fileInputRef} 
+          style={{ display: "none" }} 
+          accept="audio/*" 
+          multiple
+          onChange={onUpload}
+        />
       </header>
 
       <div className={styles.listContainer}>
@@ -31,8 +59,8 @@ export default function AudioPlayerList({ songs, currentSongId, onSongSelect, on
           <AudioPlayerListItem
             key={song.id}
             song={song}
-            isActive={song.id === currentSongId}
-            isCurrentlyPlaying={song.id === currentSongId && isPlaying}
+            isActive={song.id === currentSong?.id}
+            isCurrentlyPlaying={song.id === currentSong?.id}
             onSelect={onSongSelect}
             onDelete={onSongDelete}
           />
@@ -42,12 +70,8 @@ export default function AudioPlayerList({ songs, currentSongId, onSongSelect, on
       {currentSong && (
         <AudioPlayerControls
           song={currentSong}
-          isPlaying={isPlaying}
-          setIsPlaying={setIsPlaying}
-          currentTime={currentTime}
-          setCurrentTime={setCurrentTime}
-          duration={duration}
-          setDuration={setDuration}
+          onNext={onNext}
+          onPrev={onPrev}
         />
       )}
     </div>

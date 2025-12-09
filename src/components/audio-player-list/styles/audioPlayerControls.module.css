@@ -1,6 +1,6 @@
 .container {
-  background-color: #1f1f1f;
-  border-top: 1px solid #3a3a3a;
+  background-color: #4B3B47;
+  border-top: 1px solid #6A6262;
   padding: 20px 24px;
   display: flex;
   flex-direction: column;
@@ -14,7 +14,7 @@
 .title {
   margin: 0;
   font-size: 16px;
-  color: #ffffff;
+  color: #E0D8DE;
   font-weight: 600;
   letter-spacing: 1px;
 }
@@ -29,7 +29,7 @@
 .controlBtn {
   background: none;
   border: none;
-  color: #ffffff;
+  color: #E0D8DE;
   cursor: pointer;
   padding: 8px;
   border-radius: 4px;
@@ -40,13 +40,13 @@
 }
 
 .controlBtn:hover {
-  color: #ff8533;
+  color: #CFD2B2;
 }
 
 .playBtn {
   background: none;
-  border: 2px solid #ff8533;
-  color: #ff8533;
+  border: 2px solid #CFD2B2;
+  color: #CFD2B2;
   width: 56px;
   height: 56px;
   border-radius: 50%;
@@ -58,7 +58,7 @@
 }
 
 .playBtn:hover {
-  background-color: rgba(255, 133, 51, 0.1);
+  background-color: rgba(207, 210, 178, 0.1);
 }
 
 .seekContainer {
@@ -69,7 +69,7 @@
   width: 100%;
   height: 4px;
   cursor: pointer;
-  background: linear-gradient(to right, #ff8533, #ff8533);
+  background: linear-gradient(to right, #CFD2B2, #CFD2B2);
   -webkit-appearance: none;
   appearance: none;
   border-radius: 2px;
@@ -81,19 +81,19 @@
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background: #ff8533;
+  background: #CFD2B2;
   cursor: pointer;
-  box-shadow: 0 0 8px rgba(255, 133, 51, 0.5);
+  box-shadow: 0 0 8px rgba(207, 210, 178, 0.5);
 }
 
 .seekBar::-moz-range-thumb {
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background: #ff8533;
+  background: #CFD2B2;
   cursor: pointer;
   border: none;
-  box-shadow: 0 0 8px rgba(255, 133, 51, 0.5);
+  box-shadow: 0 0 8px rgba(207, 210, 178, 0.5);
 }
 
 .timeSection {
@@ -102,7 +102,7 @@
   align-items: center;
   gap: 8px;
   font-size: 12px;
-  color: #888888;
+  color: #9C9990;
 }
 
 .time {
@@ -111,7 +111,7 @@
 }
 
 .separator {
-  color: #555555;
+  color: #9C9990;
 }
 
 .volumeSection {
@@ -122,7 +122,7 @@
 }
 
 .volumeIcon {
-  color: #ff8533;
+  color: #CFD2B2;
   flex-shrink: 0;
 }
 
@@ -132,7 +132,7 @@
   cursor: pointer;
   -webkit-appearance: none;
   appearance: none;
-  background: linear-gradient(to right, #ff8533, #ff8533);
+  background: linear-gradient(to right, #CFD2B2, #CFD2B2);
   border-radius: 2px;
 }
 
@@ -142,7 +142,7 @@
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: #ff8533;
+  background: #CFD2B2;
   cursor: pointer;
 }
 
@@ -150,7 +150,7 @@
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: #ff8533;
+  background: #CFD2B2;
   cursor: pointer;
   border: none;
 }

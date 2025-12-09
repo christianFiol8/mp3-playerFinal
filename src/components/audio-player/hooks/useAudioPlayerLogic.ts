@@ -2,97 +2,98 @@ import { useMemo, useRef, useState } from "react";
 import { formatSongTime } from "../../../utils/time.ts";
 
 const useAudioPlayerLogic = () => {
-  const audioElement = useRef <HTMLAudioElement | null>(null);
-  const [duration , setDuration] = useState(0);
-  const[isPlaying , setIsPlaying] = useState(false);
-  const [volume , setVolume] = useState(0);
-  const [isMuted , setIsMuted] = useState(false);
-  const [currentTime , setCurrentTime] = useState(0);
-  const[isSeeking , setIsSeeking] = useState(false);
+  const audioElement = useRef<HTMLAudioElement | null>(null);
+  const [duration, setDuration] = useState(0);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [volume, setVolume] = useState(1); // Volumen inicial al 100%
+  const [isMuted, setIsMuted] = useState(false);
+  const [currentTime, setCurrentTime] = useState(0);
+  const [isSeeking, setIsSeeking] = useState(false);
 
-  const formatedDuration = useMemo(()=>{
+  const formatedDuration = useMemo(() => {
     return formatSongTime(duration);
-  } , [duration]);
+  }, [duration]);
 
-  const formatedCurrentTime = useMemo(()=>{
+  const formatedCurrentTime = useMemo(() => {
     return formatSongTime(currentTime);
-  } , [currentTime]);
+  }, [currentTime]);
 
   const handleLoadedMetaData = () => {
-    if(!audioElement.current) return;
+    if (!audioElement.current) return;
     setDuration(audioElement.current.duration);
-    setVolume(audioElement.current.volume);
-    setIsMuted(audioElement.current.muted);
-
-  }
+    // Aseguramos que el audio inicie con el volumen del estado
+    audioElement.current.volume = volume;
+  };
 
   const handleSyncVolume = () => {
-    if(!audioElement.current)return;
-    setIsMuted(audioElement.current.muted);
+    if (!audioElement.current) return;
     setVolume(audioElement.current.volume);
+    setIsMuted(audioElement.current.muted);
   };
 
   const togglePlayPause = () => {
-    if(isPlaying){
+    if (isPlaying) {
       audioElement.current?.pause();
-    }else{
+      setIsPlaying(false);
+    } else {
       audioElement.current?.play();
+      setIsPlaying(true);
     }
-    setIsPlaying((prev) => !prev);
-  }
+  };
+
   const toggleMute = () => {
-    if(!audioElement.current)return;
+    if (!audioElement.current) return;
     audioElement.current.muted = !audioElement.current.muted;
+    setIsMuted(audioElement.current.muted);
   };
 
-  const handleVolumeChange = (e:React.ChangeEvent<HTMLInputElement>) => {
-    if(!audioElement.current)return;
-    audioElement.current.volume = Number(e.target.value);
+  const handleVolumeChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (!audioElement.current) return;
+    const newVolume = Number(e.target.value);
+    audioElement.current.volume = newVolume;
+    setVolume(newVolume);
   };
 
-  const handleSeek = (e : React.ChangeEvent<HTMLInputElement>) => {
+  const handleSeek = (e: React.ChangeEvent<HTMLInputElement>) => {
     setCurrentTime(Number(e.target.value));
   };
 
   const handleSeekStart = () => {
     setIsSeeking(true);
   };
+
   const handleSeekEnd = () => {
-    if(!audioElement.current)return;
+    if (!audioElement.current) return;
     audioElement.current.currentTime = currentTime;
     setIsSeeking(false);
   };
 
-  const handleSyncTime = () =>{
-    if(!audioElement.current || isSeeking)return;
-    setCurrentTime(audioElement.current.currentTime)
+  const handleSyncTime = () => {
+    if (!audioElement.current || isSeeking) return;
+    setCurrentTime(audioElement.current.currentTime);
   };
 
-  return{
+  return {
     audioElement,
     duration,
-    setDuration,
     isPlaying,
-    setIsPlaying,
+    setIsPlaying, // Exportado para control externo
     volume,
-    setVolume,
     isMuted,
-    setIsMuted,
     currentTime,
     setCurrentTime,
     formatedDuration,
+    formatedCurrentTime,
     handleLoadedMetaData,
     handleSyncVolume,
     togglePlayPause,
     toggleMute,
     handleVolumeChange,
     handleSeek,
-    formatedCurrentTime,
     handleSeekEnd,
     handleSyncTime,
     handleSeekStart,
   };
-
 };
 
 export default useAudioPlayerLogic;

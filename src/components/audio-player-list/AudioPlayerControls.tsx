@@ -1,36 +1,25 @@
 import { useEffect } from "react"
-import { SkipBack, Play, Pause, SkipForward, Volume2 } from "lucide-react"
+import { SkipBack, Play, Pause, SkipForward, Volume2, VolumeX } from "lucide-react"
 import styles from "./styles/audioPlayerControls.module.css"
 import useAudioPlayerLogic from "../audio-player/hooks/useAudioPlayerLogic"
-
-export interface Song {
-  id: string
-  title: string
-  src: string
-}
+import type { Song } from "../audio-player/types/Audio.type"
 
 interface AudioPlayerControlsProps {
   song: Song
-  isPlaying: boolean
-  setIsPlaying: (playing: boolean) => void
-  currentTime: number
-  setCurrentTime: (time: number) => void
-  duration: number
-  setDuration: (duration: number) => void
+  onNext: () => void
+  onPrev: () => void
 }
 
 export default function AudioPlayerControls({
   song,
-  isPlaying,
-  setIsPlaying,
-  currentTime,
-  setCurrentTime,
-  duration,
-  setDuration,
+  onNext,
+  onPrev,
 }: AudioPlayerControlsProps) {
   const {
     audioElement,
     togglePlayPause,
+    isPlaying,
+    setIsPlaying,
     formatedCurrentTime,
     formatedDuration,
     handleSeek,
@@ -40,73 +29,54 @@ export default function AudioPlayerControls({
     handleSyncTime,
     volume,
     handleVolumeChange,
+    isMuted,
+    toggleMute,
+    currentTime,
+    duration
   } = useAudioPlayerLogic()
 
-  useEffect(() => {
-    const audio = audioElement.current
-    if (!audio) return
-
-    const handlePlay = () => setIsPlaying(true)
-    const handlePause = () => setIsPlaying(false)
-    const handleTimeUpdate = () => {
-      setCurrentTime(audio.currentTime)
-      handleSyncTime()
-    }
-    const handleLoadedData = () => {
-      setDuration(audio.duration)
-      handleLoadedMetaData()
-    }
-
-    audio.addEventListener("play", handlePlay)
-    audio.addEventListener("pause", handlePause)
-    audio.addEventListener("timeupdate", handleTimeUpdate)
-    audio.addEventListener("loadedmetadata", handleLoadedData)
-
-    return () => {
-      audio.removeEventListener("play", handlePlay)
-      audio.removeEventListener("pause", handlePause)
-      audio.removeEventListener("timeupdate", handleTimeUpdate)
-      audio.removeEventListener("loadedmetadata", handleLoadedData)
-    }
-  }, [])
-
+  // Efecto para detectar cambio de canción y reproducir automáticamente
   useEffect(() => {
     if (audioElement.current) {
       audioElement.current.src = song.src
+      audioElement.current.load()
+      
+      const playPromise = audioElement.current.play()
+      if (playPromise !== undefined) {
+        playPromise
+          .then(() => setIsPlaying(true))
+          .catch((error) => console.log("Auto-play prevented:", error))
+      }
     }
-  }, [song])
-
-  const formatTime = (time: number) => {
-    if (!time || isNaN(time)) return "0:00"
-    const minutes = Math.floor(time / 60)
-    const seconds = Math.floor(time % 60)
-    return `${minutes}:${seconds.toString().padStart(2, "0")}`
-  }
+  }, [song, audioElement, setIsPlaying])
 
   return (
     <div className={styles.container}>
-      <audio ref={audioElement} onLoadedMetadata={handleLoadedMetaData} onTimeUpdate={handleSyncTime} />
+      {/* onEnded llama a onNext cuando la canción termina */}
+      <audio 
+        ref={audioElement} 
+        onLoadedMetadata={handleLoadedMetaData} 
+        onTimeUpdate={handleSyncTime}
+        onEnded={onNext} 
+      />
 
       <div className={styles.titleSection}>
         <h2 className={styles.title}>{song.title}</h2>
       </div>
 
       <div className={styles.controls}>
-        <button className={styles.controlBtn}>
+        <button className={styles.controlBtn} onClick={onPrev}>
           <SkipBack size={24} />
         </button>
 
         <button
           className={styles.playBtn}
-          onClick={() => {
-            togglePlayPause()
-            setIsPlaying(!isPlaying)
-          }}
+          onClick={togglePlayPause}
         >
           {isPlaying ? <Pause size={32} /> : <Play size={32} />}
         </button>
 
-        <button className={styles.controlBtn}>
+        <button className={styles.controlBtn} onClick={onNext}>
           <SkipForward size={24} />
         </button>
       </div>
@@ -117,29 +87,37 @@ export default function AudioPlayerControls({
           min={0}
           max={duration || 0}
           value={currentTime}
-          onChange={(e) => setCurrentTime(Number(e.target.value))}
+          onChange={handleSeek}
           onPointerDown={handleSeekStart}
           onPointerUp={handleSeekEnd}
           className={styles.seekBar}
+          style={{
+            backgroundSize: `${(currentTime / duration) * 100}% 100%`
+          }}
         />
       </div>
 
       <div className={styles.timeSection}>
-        <span className={styles.time}>{formatTime(currentTime)}</span>
+        <span className={styles.time}>{formatedCurrentTime}</span>
         <span className={styles.separator}>/</span>
-        <span className={styles.time}>{formatTime(duration)}</span>
+        <span className={styles.time}>{formatedDuration}</span>
       </div>
 
       <div className={styles.volumeSection}>
-        <Volume2 size={20} className={styles.volumeIcon} />
+        <button onClick={toggleMute} className={styles.muteBtn}>
+            {isMuted || volume === 0 ? <VolumeX size={20} /> : <Volume2 size={20} />}
+        </button>
         <input
           type="range"
           min={0}
           max={1}
           step={0.01}
-          value={volume}
+          value={isMuted ? 0 : volume}
           onChange={handleVolumeChange}
           className={styles.volumeSlider}
+          style={{
+            backgroundSize: `${volume * 100}% 100%`
+          }}
         />
       </div>
     </div>

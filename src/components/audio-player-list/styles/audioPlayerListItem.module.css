@@ -3,18 +3,18 @@
   justify-content: space-between;
   align-items: center;
   padding: 12px 24px;
-  border-bottom: 1px solid #3a3a3a;
+  border-bottom: 1px solid #6A6262;
   cursor: pointer;
   transition: background-color 0.2s;
 }
 
 .item:hover {
-  background-color: #353535;
+  background-color: #554450;
 }
 
 .item.active {
-  background-color: #1a1a1a;
-  border-left: 3px solid #ff8533;
+  background-color: #6A6262;
+  border-left: 3px solid #CFD2B2;
   padding-left: 21px;
 }
 
@@ -28,6 +28,7 @@
 .indicator {
   font-size: 16px;
   animation: pulse 0.6s ease-in-out infinite;
+  color: #CFD2B2;
 }
 
 @keyframes pulse {
@@ -41,30 +42,31 @@
 }
 
 .playIcon {
-  color: #888888;
+  color: #9C9990;
   flex-shrink: 0;
 }
 
 .item.active .playIcon {
-  color: #ff8533;
+  color: #CFD2B2;
 }
 
 .title {
   font-size: 14px;
-  color: #ffffff;
+  color: #E0D8DE;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .item.active .title {
-  color: #ff8533;
+  color: #CFD2B2;
+  font-weight: 600;
 }
 
 .deleteBtn {
   background: none;
   border: none;
-  color: #888888;
+  color: #9C9990;
   cursor: pointer;
   padding: 8px;
   border-radius: 4px;
@@ -75,6 +77,6 @@
 }
 
 .deleteBtn:hover {
-  color: #ff8533;
-  background-color: #3a3a3a;
+  color: #CFD2B2;
+  background-color: #4B3B47;
 }
