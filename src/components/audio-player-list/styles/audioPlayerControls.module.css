@@ -1,0 +1,156 @@
+.container {
+  background-color: #1f1f1f;
+  border-top: 1px solid #3a3a3a;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.titleSection {
+  text-align: center;
+}
+
+.title {
+  margin: 0;
+  font-size: 16px;
+  color: #ffffff;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+}
+
+.controlBtn {
+  background: none;
+  border: none;
+  color: #ffffff;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 4px;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.controlBtn:hover {
+  color: #ff8533;
+}
+
+.playBtn {
+  background: none;
+  border: 2px solid #ff8533;
+  color: #ff8533;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.playBtn:hover {
+  background-color: rgba(255, 133, 51, 0.1);
+}
+
+.seekContainer {
+  padding: 0 8px;
+}
+
+.seekBar {
+  width: 100%;
+  height: 4px;
+  cursor: pointer;
+  background: linear-gradient(to right, #ff8533, #ff8533);
+  -webkit-appearance: none;
+  appearance: none;
+  border-radius: 2px;
+}
+
+.seekBar::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ff8533;
+  cursor: pointer;
+  box-shadow: 0 0 8px rgba(255, 133, 51, 0.5);
+}
+
+.seekBar::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ff8533;
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 0 8px rgba(255, 133, 51, 0.5);
+}
+
+.timeSection {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #888888;
+}
+
+.time {
+  font-family: "Courier New", monospace;
+  font-size: 12px;
+}
+
+.separator {
+  color: #555555;
+}
+
+.volumeSection {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 8px;
+}
+
+.volumeIcon {
+  color: #ff8533;
+  flex-shrink: 0;
+}
+
+.volumeSlider {
+  flex: 1;
+  height: 4px;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  background: linear-gradient(to right, #ff8533, #ff8533);
+  border-radius: 2px;
+}
+
+.volumeSlider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ff8533;
+  cursor: pointer;
+}
+
+.volumeSlider::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ff8533;
+  cursor: pointer;
+  border: none;
+}

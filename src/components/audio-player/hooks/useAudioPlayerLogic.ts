@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from "react";
-import { formatSongTime } from "../../utils/time.ts";
+import { formatSongTime } from "../../../utils/time.ts";
 
 const useAudioPlayerLogic = () => {
   const audioElement = useRef <HTMLAudioElement | null>(null);
